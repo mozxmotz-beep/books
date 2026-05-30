@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="card hero">
+    <view class="section-title">可落地经营方案</view>
+    <view class="muted">先用“会员登记 + 预约确认 + 线下履约”验证需求；办理营业执照和微信支付商户号后，再升级在线下单支付。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">当前版本怎么做</view>
+    <view class="step" wx:for="{{mvpSteps}}" wx:key="title">
+      <view class="num">{{index + 1}}</view>
+      <view>
+        <view class="step-title">{{item.title}}</view>
+        <view class="muted">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">为什么暂不做支付</view>
+    <view class="muted">微信支付商户入驻通常需要提交营业执照、经营者/法人证件、结算账户等主体资料。暂无营业执照时，不建议在小程序内接入在线支付或变相收款，本版本只做预约和会员登记。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">后续升级路线</view>
+    <view class="step" wx:for="{{upgradeSteps}}" wx:key="title">
+      <view class="num green">{{index + 1}}</view>
+      <view>
+        <view class="step-title">{{item.title}}</view>
+        <view class="muted">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">运营清单</view>
+    <view class="check" wx:for="{{checklist}}" wx:key="*this">✅ {{item}}</view>
+  </view>
+</view>

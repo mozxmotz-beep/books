@@ -1,0 +1,39 @@
+.hero {
+  background: linear-gradient(135deg, #ffffff, #ecfeff);
+}
+.step {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f1f5f9;
+}
+.step:last-child {
+  border-bottom: 0;
+}
+.num {
+  width: 54rpx;
+  height: 54rpx;
+  flex: 0 0 54rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 900;
+}
+.num.green {
+  color: #0f766e;
+  background: #ccfbf1;
+}
+.step-title {
+  font-size: 30rpx;
+  font-weight: 900;
+  margin-bottom: 8rpx;
+}
+.check {
+  padding: 14rpx 0;
+  font-size: 28rpx;
+  color: #334155;
+  line-height: 1.6;
+}
