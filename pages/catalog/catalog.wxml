@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="search card">
+    <input class="input" placeholder="搜索书名、作者、分类" value="{{keyword}}" bindinput="onKeyword" />
+    <scroll-view class="category-scroll" scroll-x>
+      <view class="category {{activeCategory === item ? 'active' : ''}}" wx:for="{{categories}}" wx:key="*this" data-category="{{item}}" bindtap="selectCategory">{{item}}</view>
+    </scroll-view>
+  </view>
+
+  <view class="book-card card" wx:for="{{filteredBooks}}" wx:key="id" data-id="{{item.id}}" bindtap="openBook">
+    <view class="book-cover" style="background: {{item.coverColor}};">{{item.category}}</view>
+    <view class="book-body">
+      <view class="book-title">{{item.title}}</view>
+      <view class="muted">{{item.author}} · {{item.condition}} · 库存 {{item.stock}}</view>
+      <view class="tags">
+        <text class="tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="price-line">
+        <text class="price">¥{{item.price}}</text>
+        <text class="original">¥{{item.originalPrice}}</text>
+      </view>
+      <view class="btn secondary small">预约/到店确认</view>
+    </view>
+  </view>
+
+  <view class="empty card" wx:if="{{filteredBooks.length === 0}}">
+    <view class="section-title">暂未找到图书</view>
+    <view class="muted">可以到“服务”页提交教材预订需求。</view>
+  </view>
+</view>

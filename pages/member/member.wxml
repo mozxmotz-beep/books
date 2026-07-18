@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="member-card card">
+    <view class="member-kicker">{{member ? '已注册会员' : '免费注册'}}</view>
+    <view class="member-title">{{member ? member.name : '学生会员登记'}}</view>
+    <view class="member-subtitle">{{member ? member.school + ' · ' + member.grade : '登记后可预约图书、打印服务、二手书寄售提醒'}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">会员资料</view>
+    <label class="form-label">姓名</label>
+    <input class="input" placeholder="请输入姓名" value="{{form.name}}" data-field="name" bindinput="onInput" />
+    <label class="form-label">学校/校区</label>
+    <input class="input" placeholder="例如：XX 大学东校区" value="{{form.school}}" data-field="school" bindinput="onInput" />
+    <label class="form-label">年级/专业</label>
+    <input class="input" placeholder="例如：大一 计算机类" value="{{form.grade}}" data-field="grade" bindinput="onInput" />
+    <label class="form-label">手机号/微信号</label>
+    <input class="input" placeholder="用于预约确认" value="{{form.contact}}" data-field="contact" bindinput="onInput" />
+    <label class="form-label">常用需求</label>
+    <textarea class="textarea" placeholder="例如：教材预订、四六级资料、打印讲义" value="{{form.needs}}" data-field="needs" bindinput="onInput" />
+    <view class="btn" bindtap="saveMember">保存会员资料</view>
+  </view>
+
+  <view class="card admin-entry">
+    <view class="section-title">店主管理</view>
+    <view class="muted">MVP 阶段可在本机查看预约单、复制汇总并更新线下处理状态。</view>
+    <view class="btn secondary" bindtap="goAdmin">进入预约管理</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">预约记录</view>
+    <view class="order" wx:for="{{reservations}}" wx:key="id">
+      <view class="order-title">{{item.title}}</view>
+      <view class="muted">{{item.type}} · {{item.statusText}}</view>
+      <view class="muted">{{item.createdAt}}</view>
+    </view>
+    <view class="muted" wx:if="{{reservations.length === 0}}">暂无预约记录。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">会员权益</view>
+    <view class="level" wx:for="{{levels}}" wx:key="name">
+      <view class="level-name">{{item.name}}</view>
+      <view class="muted">累计确认金额满 ¥{{item.threshold}}：{{item.benefit}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,14 @@
+.admin-hero { background: linear-gradient(135deg, #ffffff, #f0fdfa); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14rpx; margin-top: 24rpx; }
+.stats view { background: #f8fafc; border-radius: 20rpx; padding: 20rpx; display: flex; flex-direction: column; color: #64748b; font-size: 24rpx; }
+.num { color: #0f766e; font-size: 40rpx; font-weight: 900; margin-bottom: 6rpx; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 18rpx; }
+.actions .btn { margin-top: 0; }
+.order-head { display: flex; justify-content: space-between; gap: 20rpx; margin-bottom: 16rpx; }
+.order-title { font-size: 32rpx; font-weight: 900; }
+.status { color: #0f766e; background: #ccfbf1; border-radius: 999rpx; padding: 8rpx 16rpx; font-size: 24rpx; font-weight: 800; height: fit-content; }
+.status-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12rpx; margin-top: 18rpx; }
+.chip { text-align: center; padding: 14rpx 6rpx; border-radius: 16rpx; background: #f1f5f9; color: #334155; font-size: 24rpx; font-weight: 800; }
+.chip.done { background: #dcfce7; color: #166534; }
+.chip.cancel { background: #fee2e2; color: #991b1b; }
+.empty { text-align: center; }

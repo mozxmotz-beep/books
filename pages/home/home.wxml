@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="hero card">
+    <view class="hero-kicker">无支付版 · 先会员后交易</view>
+    <view class="hero-title">校园图书商城 + 打印生活服务</view>
+    <view class="hero-subtitle">适合暂无营业执照阶段：小程序只做展示、预约、会员登记和线下确认，不接入微信支付。</view>
+    <view class="hero-actions">
+      <view class="btn" bindtap="goMember">注册学生会员</view>
+      <view class="btn secondary" bindtap="goCatalog">查看图书</view>
+    </view>
+  </view>
+
+  <view class="notice card">
+    <view class="section-title">合规提醒</view>
+    <view class="muted">当前版本已关闭在线支付，仅生成预约单。涉及图书销售、打印收费、结算收款时，建议办理个体工商户或企业营业执照后再申请微信支付商户号。</view>
+  </view>
+
+  <view class="section-title">热门图书</view>
+  <view class="book-row" wx:for="{{featuredBooks}}" wx:key="id" data-id="{{item.id}}" bindtap="openBook">
+    <view class="book-cover" style="background: {{item.coverColor}};">{{item.category}}</view>
+    <view class="book-info">
+      <view class="book-title">{{item.title}}</view>
+      <view class="muted">{{item.author}} · {{item.condition}}</view>
+      <view class="book-tags">
+        <text class="tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="price">¥{{item.price}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">生活服务</view>
+  <view class="grid-two">
+    <view class="service-card card" wx:for="{{services}}" wx:key="id" data-id="{{item.id}}" bindtap="goServices">
+      <view class="service-icon">{{item.icon}}</view>
+      <view class="service-name">{{item.name}}</view>
+      <view class="muted">{{item.priceText}}</view>
+    </view>
+  </view>
+</view>
