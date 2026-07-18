@@ -1,0 +1,31 @@
+.intro {
+  background: linear-gradient(135deg, #ecfeff, #ffffff);
+}
+.service {
+  border: 3rpx solid transparent;
+}
+.service.active {
+  border-color: #14b8a6;
+}
+.service-head {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+.icon {
+  width: 86rpx;
+  height: 86rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  background: #f0fdfa;
+  font-size: 46rpx;
+}
+.name {
+  font-size: 32rpx;
+  font-weight: 900;
+}
+.desc {
+  margin: 18rpx 0;
+}

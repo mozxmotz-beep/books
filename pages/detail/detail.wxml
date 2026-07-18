@@ -1,0 +1,40 @@
+<view class="container" wx:if="{{book}}">
+  <view class="detail-card card">
+    <view class="cover" style="background: {{book.coverColor}};">{{book.category}}</view>
+    <view class="detail-info">
+      <view class="title">{{book.title}}</view>
+      <view class="muted">{{book.author}} · {{book.condition}}</view>
+      <view class="price-line">
+        <text class="price">¥{{book.price}}</text>
+        <text class="original">¥{{book.originalPrice}}</text>
+      </view>
+      <view class="muted">库存 {{book.stock}} 本</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">图书介绍</view>
+    <view class="muted">{{book.description}}</view>
+    <view class="tags">
+      <text class="tag" wx:for="{{book.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">服务说明</view>
+    <view class="muted">{{book.service}}</view>
+    <view class="muted">本小程序当前不收款，提交后仅生成预约单，管理员确认库存和线下交易方式。</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">预约留书</view>
+    <label class="form-label">姓名</label>
+    <input class="input" placeholder="请输入姓名" value="{{form.name}}" data-field="name" bindinput="onInput" />
+    <label class="form-label">手机号/微信号</label>
+    <input class="input" placeholder="方便联系确认" value="{{form.contact}}" data-field="contact" bindinput="onInput" />
+    <label class="form-label">备注</label>
+    <textarea class="textarea" placeholder="如取书时间、是否需要发票/收据等" value="{{form.note}}" data-field="note" bindinput="onInput" />
+    <view class="btn" bindtap="reserveBook">提交预约单</view>
+    <view class="btn secondary" bindtap="copyContact">复制客服微信</view>
+  </view>
+</view>

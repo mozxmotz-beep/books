@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="card admin-hero">
+    <view class="section-title">管理员工作台</view>
+    <view class="muted">用于 MVP 阶段人工跟进预约。数据保存在本机缓存，正式经营时应迁移到云开发或自有后端。</view>
+    <view class="stats">
+      <view><text class="num">{{stats.total}}</text><text>总预约</text></view>
+      <view><text class="num">{{stats.pending}}</text><text>待确认</text></view>
+      <view><text class="num">{{stats.completed}}</text><text>已完成</text></view>
+    </view>
+  </view>
+
+  <view class="card actions">
+    <view class="btn secondary" bindtap="exportOrders">复制预约汇总</view>
+    <view class="btn warning" bindtap="clearOrders">清空演示数据</view>
+  </view>
+
+  <view class="card" wx:for="{{reservations}}" wx:key="id">
+    <view class="order-head">
+      <view>
+        <view class="order-title">{{item.title}}</view>
+        <view class="muted">{{item.type}} · {{item.id}}</view>
+      </view>
+      <view class="status">{{item.statusText}}</view>
+    </view>
+    <view class="muted">联系人：{{item.form.name}} / {{item.form.contact}}</view>
+    <view class="muted" wx:if="{{item.form.note}}">备注：{{item.form.note}}</view>
+    <view class="muted" wx:if="{{item.form.requirement}}">需求：{{item.form.requirement}}</view>
+    <view class="muted">创建时间：{{item.createdAt}}</view>
+    <view class="status-grid">
+      <view class="chip" data-id="{{item.id}}" data-status="contacted" bindtap="setStatus">已联系</view>
+      <view class="chip" data-id="{{item.id}}" data-status="ready" bindtap="setStatus">待自提</view>
+      <view class="chip done" data-id="{{item.id}}" data-status="completed" bindtap="setStatus">已完成</view>
+      <view class="chip cancel" data-id="{{item.id}}" data-status="cancelled" bindtap="setStatus">取消</view>
+    </view>
+  </view>
+
+  <view class="card empty" wx:if="{{reservations.length === 0}}">
+    <view class="section-title">暂无预约</view>
+    <view class="muted">学生提交图书或服务预约后，会显示在这里。</view>
+  </view>
+</view>
